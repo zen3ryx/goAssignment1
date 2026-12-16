@@ -1,14 +1,40 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"os"
+	"strings"
+
+	"github.com/zen3ryx/assignment1/bank"
+	"github.com/zen3ryx/assignment1/company"
+	"github.com/zen3ryx/assignment1/library"
+	"github.com/zen3ryx/assignment1/shapes"
 )
 
-// TIP <p>To run your code, right-click the code and select <b>Run</b>.</p> <p>Alternatively, click
-// the <icon src="AllIcons.Actions.Execute"/> icon in the gutter and select the <b>Run</b> menu item from here.</p>
 func main() {
-	//TIP <p>Press <shortcut actionId="ShowIntentionActions"/> when your caret is at the underlined text
-	// to see how the IDE suggests fixing the warning.</p><p>Alternatively, if available, click the lightbulb to view possible fixes.</p>
-	s := "gopher"
-	fmt.Println("Hello and welcome, %s!", s)
+	scanner := bufio.NewScanner(os.Stdin)
+
+	for {
+		fmt.Println("\n1 Library  2 Shapes  3 Company  4 Bank  0 Exit")
+		fmt.Print("> ")
+		if !scanner.Scan() {
+			return
+		}
+
+		switch strings.TrimSpace(scanner.Text()) {
+		case "1":
+			library.RunMenu()
+		case "2":
+			shapes.PrintAll()
+		case "3":
+			company.RunDemo()
+		case "4":
+			bank.RunMenu()
+		case "0":
+			return
+		default:
+			fmt.Println("Invalid option.")
+		}
+	}
 }

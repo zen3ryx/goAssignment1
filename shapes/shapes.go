@@ -53,7 +53,7 @@ func (h Hexagon) Area() float64 {
 func (h Hexagon) Perimeter() float64 { return 6 * h.Side }
 
 func PrintAll() {
-	list := []Shape{
+	shapeList := []Shape{
 		Rectangle{Width: 3, Height: 4},
 		Circle{Radius: 1},
 		Square{Side: 2},
@@ -61,7 +61,7 @@ func PrintAll() {
 		Hexagon{Side: 2},
 	}
 
-	for _, s := range list {
+	for _, s := range shapeList {
 		name := strings.TrimPrefix(fmt.Sprintf("%T", s), "shapes.")
 		fmt.Printf("%s area: %.2f perimeter: %.2f\n", name, s.Area(), s.Perimeter())
 	}

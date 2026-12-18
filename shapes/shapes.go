@@ -27,6 +27,10 @@ type Triangle struct {
 	SideA, SideB, SideC float64
 }
 
+type Hexagon struct {
+	Side float64
+}
+
 func (r Rectangle) Area() float64      { return r.Width * r.Height }
 func (r Rectangle) Perimeter() float64 { return 2 * (r.Width + r.Height) }
 
@@ -42,12 +46,19 @@ func (t Triangle) Area() float64 {
 }
 func (t Triangle) Perimeter() float64 { return t.SideA + t.SideB + t.SideC }
 
+func (h Hexagon) Area() float64 {
+	return (3 * math.Sqrt(3) / 2) * h.Side * h.Side
+}
+
+func (h Hexagon) Perimeter() float64 { return 6 * h.Side }
+
 func PrintAll() {
 	list := []Shape{
 		Rectangle{Width: 3, Height: 4},
 		Circle{Radius: 1},
 		Square{Side: 2},
 		Triangle{SideA: 3, SideB: 4, SideC: 5},
+		Hexagon{Side: 2},
 	}
 
 	for _, s := range list {

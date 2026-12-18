@@ -7,7 +7,7 @@ Zhursin, SE-2509. Reviewer: Sabina.
 - Ping-pong: answered 2 card(s) (✓ 2, ~ 0, ✗ 0), asked or judged 4.
 - Sabotage: found the bug in 1:03, 0 hint(s) – Zero sneaks in.
 - Change race: Hexagon – 3/3 tests in 10:32.
-- Recall: 5 of 5 answers about my code exactly right.
+- Recall: 4 of 5 answers about my code exactly right.
 
 ### Official check (A1 handout)
 
@@ -64,11 +64,13 @@ Nothing found in class.
 
 | Question                                                                       | My answer                                           | Result |
 | ------------------------------------------------------------------------------ | --------------------------------------------------- | ------ |
-| The exact name and type of the field where BankAccount keeps its transactions. | transaction [Transaction]                           | ✓      |
+| The exact name and type of the field where BankAccount keeps its transactions. | transaction [Transaction]                           | ~      |
 | The exact error message when you borrow a book that does not exist.            | book %s not found                                   | ✓      |
 | Which of your BankAccount methods have a pointer receiver?                     | Deposit, Withdraw, GetBalance, History              | ✓      |
 | How does your Shapes loop print the type name (Rectangle, Circle…)?            | strings.TrimPrefix(fmt.Sprintf("%T", s), "shapes.") | ✓      |
 | Key type and value type of the map in Company.                                 | Key: uint64, Value:Employee                         | ✓      |
+
+### To revise before the Defence Quiz
 
 - Slices and append – Lecture 1: `append` returns a new slice, so always assign it (e.g., `b.transactions = append(b.transactions, ...)`).
 - Slice syntax and exact field names – slices use `[]Transaction` (not `[Transaction]`), and double-check plural names like `transactions` in `BankAccount`.
@@ -76,6 +78,7 @@ Nothing found in class.
 
 ### What I changed after the checkpoint
 
-- Added Hexagon to shapes.go with Area and Perimeter, fixed the typo Perimetr to Perimeter, and added Hexagon{Side: 2} to PrintAll.
-- Fixed the typo "e3mployees" in ListEmployees in company.go.
-- Updated the clearest and least clear name notes in the checkpoint file.
+- Fixed the typo "e3mployees" in ListEmployees (company.go).
+- Renamed the variable `list` to `shapeList` in PrintAll (shapes.go), because I marked it as the least clear name.
+- Committed the Hexagon shape (shapes.go) that I wrote in the change race in class: it implements Shape and is printed in PrintAll.
+- Updated the clearest and least clear name notes in this file.

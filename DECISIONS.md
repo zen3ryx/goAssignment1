@@ -1,3 +1,31 @@
+# DECISIONS
+
+## 1. Map and slice
+
+In `library/library.go`, every book has its own unique ID, so `Library` keeps books in `map[string]Book`. `AddBook`, `BorrowBook` and `ReturnBook` find a book at once with `l.books[id]`, and the order of books does not matter. In `bank/bank.go`, `BankAccount` keeps `transactions []Transaction`, because the history must keep the time order. Two operations can also be the same (for example, two deposits of 100), so they do not need a unique ID, and `Deposit` and `Withdraw` simply use `append`. If `Library` used a slice, every search and every duplicate check would need a loop. If `BankAccount` used a map, the history would lose its order and I would need to invent a key for each transaction.
+
+## 2. Pointer receiver
+
+One method that must have a pointer receiver is `Deposit` in `bank/bank.go`: `func (b *BankAccount) Deposit(amount float64) error`. With a value receiver (without `*`), Go passes a copy of `BankAccount` into the method. Updating `b.Balance` and appending to `b.transactions` only change that copy, so after `Deposit` finishes, the real balance stays 0.00 and the history stays empty. The code still compiles and prints "Deposit done." without any error. I checked it by temporarily removing the `*` from `Deposit`, running `go run .`, depositing 100, and checking Balance and History: the balance stayed 0.00 and the history was empty. After I put the `*` back, the balance became 100.00 and the deposit appeared in the history.
+
+## 3. Two employee types in one map
+
+In `company/company.go`, `Company` keeps `map[uint64]Employee`. Both `FullTimeEmployee` and `PartTimeEmployee` have their own `GetDetails()` method, so both match the `Employee` interface and fit in one map. In `ListEmployees`, the loop `for _, e := range c.employees` only calls `e.GetDetails()`. While the program runs, Go finds the real type inside `e` and runs the right method, so I do not need `if` or `switch`. In the `RunDemo` output, one line starts with "Full-time" and one line starts with "Part-time".
+
+## 4. Change request: keep the order of books
+
+I would add a new field `order []string` to the `Library` struct in `library/library.go`. A Go map has no fixed order, so `ListAvailableBooks` cannot use `l.books` to show books in the order they were added. In `AddBook`, after the duplicate check and `l.books[b.ID] = b`, I would add `l.order = append(l.order, b.ID)`. Then `ListAvailableBooks` would loop over `l.order`, take `book := l.books[id]`, and add it to the result only if `!book.IsBorrowed`. I keep the map `books`, because `BorrowBook` and `ReturnBook` still need to find a book by ID at once. These two methods do not change, because no book is deleted and only `IsBorrowed` changes.
+
+## 5. Checkpoint
+
+My reviewer Sabina passed all four official checks and marked all requirements as OK, so she found no bug in class. In my notes I marked `list` in `PrintAll` (`shapes/shapes.go`) as the least clear name, because it is too generic. After the checkpoint I renamed it to `shapeList`, and I fixed the typo `e3mployees` in `ListEmployees` (`company/company.go`). During the change race in class I also added the `Hexagon` struct with `Area` and `Perimeter` (I fixed a typo `Perimetr` to `Perimeter`) and added it to `PrintAll`. In the Recall part I wrote `transaction [Transaction]` instead of `transactions []Transaction`, so I checked the `BankAccount` struct again.
+
+---
+
+## Appendix: Checkpoint report
+
+(мұнда автоматты checkpoint есебін қалдыр, өшірме)
+
 ## Checkpoint – week 2 practice, 19.12.2026
 
 Zhursin, SE-2509. Reviewer: Sabina.
